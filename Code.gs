@@ -52,7 +52,7 @@ function doPost(e) {
       const required = ['visitId','visitorName','company','phone','visitLocation','department','hostName','purpose','receptionist'];
       required.forEach(k => { if (!String(p[k] || '').trim()) throw new Error('Kolom wajib belum lengkap: ' + k); });
       const now = new Date();
-      const tz = Session.getScriptTimeZone() || 'Asia/Makassar';
+      const tz = 'Asia/Makassar';
       sh.appendRow([
         safe_(p.visitId), Utilities.formatDate(now, tz, 'dd/MM/yyyy'), Utilities.formatDate(now, tz, 'HH:mm:ss'),
         safe_(p.visitorName), safe_(p.company), safe_(p.phone), safe_(p.identityNo), safe_(p.visitLocation),
@@ -87,15 +87,16 @@ function doGet(e) {
     assertToken_(p.accessToken);
     if (p.action !== 'stats') throw new Error('Aksi tidak dikenal.');
     const sh = getSpreadsheet_().getSheetByName(DB_SHEET);
-    const rows = sh.getDataRange().getValues();
-    const tz = Session.getScriptTimeZone() || 'Asia/Makassar';
-    const today = Utilities.formatDate(new Date(), tz, 'dd/MM/yyyy');
+    const rows = sh.getDataRange().getDisplayValues();
+    const today = Utilities.formatDate(new Date(), 'Asia/Makassar', 'dd/MM/yyyy');
     let total = 0, inside = 0, checkedOut = 0;
     for (let i=1; i<rows.length; i++) {
-      if (String(rows[i][1]) === today) {
+      const rowDate = String(rows[i][1] || '').trim();
+      const status = String(rows[i][16] || '').trim().toUpperCase();
+      if (rowDate === today) {
         total++;
-        if (String(rows[i][16]) === 'MASIH DI LOKASI') inside++;
-        if (String(rows[i][16]) === 'SUDAH KELUAR') checkedOut++;
+        if (status === 'MASIH DI LOKASI') inside++;
+        if (status === 'SUDAH KELUAR') checkedOut++;
       }
     }
     return jsonp_({ok:true,today:total,inside:inside,checkedOut:checkedOut}, callback);
