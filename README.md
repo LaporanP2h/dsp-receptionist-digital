@@ -1,26 +1,28 @@
-DSP RECEPTIONIST DIGITAL — PAKET WEBSITE SIAP HUBUNG
+# DSP RECEPTIONIST DIGITAL — V5 FULL REPLACEMENT
 
-Koneksi Google Apps Script sudah diisikan ke config.js menggunakan URL Web App yang diberikan pengguna.
-Token akses di config.js disiapkan agar sama dengan DSP_ACCESS_TOKEN pada script yang telah dideploy.
+Paket lengkap website statis untuk mengganti isi repository GitHub yang terhubung ke Vercel.
 
-PENTING:
-- Deployment Apps Script sudah berhasil. Jangan jalankan setup atau deploy ulang hanya untuk menghubungkan website.
-- File Code.gs disertakan sebagai salinan referensi proyek. Jangan tempel ulang Code.gs dari paket ini ke Apps Script yang sudah berjalan, karena script aktif pengguna sudah berhasil dideploy dan terhubung ke spreadsheet.
+## Isi website
+- `index.html` — halaman aplikasi
+- `style.css` — tampilan pink `#FDE3F1`, kucing warna-warni, dan animasi kelopak bunga
+- `app.js` — interaksi form, status simpan, dan pembaruan dashboard
+- `config.js` — koneksi Google Apps Script yang sudah disetel
+- `sw.js` — service worker dengan cache versi baru
+- `manifest.webmanifest`, `dsp-icon.svg`, `floral-cats-background.png` — aset PWA dan background
 
-ISI PAKET WEBSITE:
-- index.html
-- style.css
-- app.js
-- config.js (URL dan token sudah diisi)
-- manifest.webmanifest
-- sw.js
-- dsp-icon.svg
+## Cara mengganti SEMUA file website di GitHub
+1. Ekstrak ZIP ini di komputer.
+2. Buka repository `LaporanP2h/dsp-receptionist-digital` pada branch `main`.
+3. Hapus file website lama di root repository (jangan hapus repository).
+4. Unggah semua file website dari folder hasil ekstrak ini langsung ke root repository, bukan folder `dsp-receptionist-v1`.
+5. Commit changes. Vercel akan menjalankan deployment otomatis.
+6. Setelah deployment selesai, buka website dan lakukan hard refresh (`Ctrl + F5`) atau buka tab Incognito agar cache lama tidak dipakai.
 
-LANGKAH BERIKUTNYA:
-1. Ekstrak ZIP.
-2. Unggah seluruh isi folder dsp-receptionist-v1 ke satu hosting website statis (misalnya GitHub Pages atau Vercel). Pastikan semua file berada di folder/root publik yang sama, bukan hanya file ZIP.
-3. Buka URL website hasil hosting untuk pengujian.
-4. Uji dengan data pengunjung contoh terlebih dahulu dan pastikan baris baru masuk ke tab DATABASE TAMU di Google Spreadsheet.
+## Google Apps Script dan Spreadsheet
+`Code.gs` disertakan di folder `REFERENCE_APPS_SCRIPT` hanya sebagai salinan referensi. **Jangan mengganti atau deploy ulang Apps Script hanya untuk memperbarui tampilan website.** Deployment Apps Script yang sudah terhubung ke Spreadsheet tetap digunakan.
 
-CATATAN KEAMANAN:
-Token yang disimpan di JavaScript sisi browser dapat dilihat oleh pengunjung teknis. Paket ini cocok untuk uji coba terbatas. Sebelum penggunaan operasional, batasi akses website dan pertimbangkan autentikasi server-side serta kebijakan penyimpanan data pengunjung.
+## Catatan pengujian
+Gunakan data pengunjung percobaan terlebih dahulu. Pastikan data masuk ke tab `DATABASE TAMU`, lalu periksa angka dashboard. Jika dashboard masih 0, periksa izin Web App Apps Script dan format tanggal/status pada sheet.
+
+## Keamanan
+`config.js` berisi URL Web App dan token akses yang dipakai browser. Token sisi klien dapat dilihat oleh pengguna teknis. Untuk penggunaan operasional, batasi akses situs dan pertimbangkan autentikasi server-side serta kebijakan retensi data pengunjung.
