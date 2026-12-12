@@ -1,0 +1,26 @@
+DSP RECEPTIONIST DIGITAL — PAKET WEBSITE SIAP HUBUNG
+
+Koneksi Google Apps Script sudah diisikan ke config.js menggunakan URL Web App yang diberikan pengguna.
+Token akses di config.js disiapkan agar sama dengan DSP_ACCESS_TOKEN pada script yang telah dideploy.
+
+PENTING:
+- Deployment Apps Script sudah berhasil. Jangan jalankan setup atau deploy ulang hanya untuk menghubungkan website.
+- File Code.gs disertakan sebagai salinan referensi proyek. Jangan tempel ulang Code.gs dari paket ini ke Apps Script yang sudah berjalan, karena script aktif pengguna sudah berhasil dideploy dan terhubung ke spreadsheet.
+
+ISI PAKET WEBSITE:
+- index.html
+- style.css
+- app.js
+- config.js (URL dan token sudah diisi)
+- manifest.webmanifest
+- sw.js
+- dsp-icon.svg
+
+LANGKAH BERIKUTNYA:
+1. Ekstrak ZIP.
+2. Unggah seluruh isi folder dsp-receptionist-v1 ke satu hosting website statis (misalnya GitHub Pages atau Vercel). Pastikan semua file berada di folder/root publik yang sama, bukan hanya file ZIP.
+3. Buka URL website hasil hosting untuk pengujian.
+4. Uji dengan data pengunjung contoh terlebih dahulu dan pastikan baris baru masuk ke tab DATABASE TAMU di Google Spreadsheet.
+
+CATATAN KEAMANAN:
+Token yang disimpan di JavaScript sisi browser dapat dilihat oleh pengunjung teknis. Paket ini cocok untuk uji coba terbatas. Sebelum penggunaan operasional, batasi akses website dan pertimbangkan autentikasi server-side serta kebijakan penyimpanan data pengunjung.

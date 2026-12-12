@@ -1,0 +1,13 @@
+{
+  "name": "DSP Receptionist Digital",
+  "short_name": "DSP Tamu",
+  "description": "Pencatatan tamu kantor dan site PT Dua Samudera Perkasa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6fa",
+  "theme_color": "#0b4f8a",
+  "icons": [
+    {"src":"dsp-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

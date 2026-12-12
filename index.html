@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f8a">
+  <meta name="description" content="DSP Receptionist Digital - pencatatan tamu kantor dan site PT Dua Samudera Perkasa.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="dsp-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>DSP Receptionist Digital</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="dsp-icon.svg" alt="Logo DSP" class="logo">
+      <div><strong>DSP RECEPTIONIST</strong><small>PT DUA SAMUDERA PERKASA</small></div>
+    </div>
+    <span class="live"><i></i> DIGITAL GUEST BOOK</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">GENERAL AFFAIR · DSP</p>
+        <h1>Buku Tamu Digital</h1>
+        <p class="sub">Pencatatan kunjungan kantor dan site.</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">DSP</div>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan hari ini">
+      <article class="stat"><span>Pengunjung hari ini</span><strong id="todayCount">—</strong></article>
+      <article class="stat"><span>Masih di lokasi</span><strong id="insideCount">—</strong></article>
+      <article class="stat"><span>Keluar hari ini</span><strong id="checkoutCount">—</strong></article>
+    </section>
+
+    <nav class="tabs" aria-label="Menu aplikasi">
+      <button class="tab active" data-tab="checkin">＋ Tamu Masuk</button>
+      <button class="tab" data-tab="checkout">↗ Tamu Keluar</button>
+    </nav>
+
+    <section class="panel" id="checkinPanel">
+      <div class="panel-head"><div><p class="eyebrow blue">FORM REGISTRASI</p><h2>Data Pengunjung</h2></div><span class="required-note">* Wajib diisi</span></div>
+      <form id="checkinForm">
+        <div class="grid">
+          <label>Nama lengkap pengunjung *<input name="visitorName" required autocomplete="name" placeholder="Nama sesuai identitas"></label>
+          <label>Instansi / perusahaan *<input name="company" required placeholder="Nama perusahaan / instansi"></label>
+          <label>Nomor HP *<input name="phone" required type="tel" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+          <label>Nomor identitas <span class="optional">(opsional)</span><input name="identityNo" placeholder="Nomor KTP / ID"></label>
+          <label>Lokasi kunjungan *<select name="visitLocation" required><option value="">Pilih lokasi</option><option>Kantor</option><option>Site</option></select></label>
+          <label>Departemen tujuan *<select name="department" required><option value="">Pilih departemen</option><option>General Affair</option><option>HR / Human Resources</option><option>HSE / K3</option><option>Operational</option><option>Engineering / Maintenance</option><option>Finance</option><option>Procurement</option><option>Management</option><option>Lainnya</option></select></label>
+          <label>Nama karyawan yang dikunjungi *<input name="hostName" required placeholder="Nama karyawan DSP"></label>
+          <label>Nomor kendaraan <span class="optional">(opsional)</span><input name="vehicleNo" placeholder="Contoh: DA 1234 XX"></label>
+          <label class="full">Keperluan kunjungan *<textarea name="purpose" required rows="3" placeholder="Jelaskan tujuan kedatangan..."></textarea></label>
+          <label>Jumlah pengunjung<input name="visitorCount" type="number" min="1" max="50" value="1" inputmode="numeric"></label>
+          <label>Nama receptionist *<input name="receptionist" required placeholder="Nama petugas penerima tamu"></label>
+        </div>
+        <div class="notice"><span class="notice-icon">i</span><span>Jam masuk dicatat otomatis saat data disimpan. Pastikan nama dan tujuan kunjungan sudah benar.</span></div>
+        <button class="primary" type="submit" id="saveCheckin"><span>✓</span> Simpan Tamu Masuk</button>
+      </form>
+    </section>
+
+    <section class="panel hidden" id="checkoutPanel">
+      <div class="panel-head"><div><p class="eyebrow blue">PENYELESAIAN KUNJUNGAN</p><h2>Data Tamu Keluar</h2></div></div>
+      <form id="checkoutForm">
+        <label>ID kunjungan *<input name="visitId" required placeholder="Masukkan ID dari bukti registrasi"></label>
+        <label>Nama receptionist *<input name="receptionist" required placeholder="Nama petugas"></label>
+        <p class="hint">ID kunjungan diberikan setelah registrasi berhasil. Masukkan ID tersebut untuk mencatat jam keluar.</p>
+        <button class="primary" type="submit" id="saveCheckout"><span>↗</span> Catat Tamu Keluar</button>
+      </form>
+    </section>
+
+    <section class="footnote"><strong>DSP · GENERAL AFFAIR</strong><span>Data kunjungan kantor dan site</span></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <iframe name="submitFrame" id="submitFrame" title="Pengiriman data" class="hidden-frame"></iframe>
+  <form id="transportForm" method="post" target="submitFrame" class="hidden"></form>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
