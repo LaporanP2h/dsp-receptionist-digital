@@ -30,3 +30,11 @@ PEMBARUAN DESAIN V2 — FULL PINK GLASSMORPHISM:
 - Seluruh header, hero, statistik, tab, panel, input, dropdown, notice, tombol, dan toast menggunakan efek frosted glass pink.
 - Logika app.js, URL Apps Script, access token, form, dan struktur pengiriman data tidak diubah.
 - Service worker cache diperbarui agar browser mengambil CSS desain terbaru.
+
+
+V4 — SOFT PINK GLASS + LOGO RESMI DSP
+- Background pink dusty rose/mauve dibuat lebih lembut.
+- Panel, statistik, tombol, dan input memakai kaca transparan dengan blur dan border tipis.
+- Logo header dan hero memakai file logo-dsp.png dari paket DSP Request Konsumsi V18.
+- Form, app.js, config.js, dan koneksi Apps Script tidak diubah.
+- Cache service worker dinaikkan ke V4.
