@@ -1,4 +1,4 @@
-const CACHE='dsp-receptionist-v5-rebuilt-glass';
+const CACHE='dsp-receptionist-enterprise-v7';
 const FILES=['./','./index.html','./style.css','./app.js','./config.js','./manifest.webmanifest','./dsp-icon.svg','./logo-dsp.png','./dsp-symbol.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));

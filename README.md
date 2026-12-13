@@ -1,49 +1,33 @@
-DSP RECEPTIONIST DIGITAL — PAKET WEBSITE SIAP HUBUNG
+DSP RECEPTIONIST DIGITAL — ENTERPRISE V7
 
-Koneksi Google Apps Script sudah diisikan ke config.js menggunakan URL Web App yang diberikan pengguna.
-Token akses di config.js disiapkan agar sama dengan DSP_ACCESS_TOKEN pada script yang telah dideploy.
+Paket ini menggabungkan UI/UX dashboard enterprise yang disetujui dengan alur registrasi dan checkout Apps Script dari proyek yang sudah ada.
 
-PENTING:
-- Deployment Apps Script sudah berhasil. Jangan jalankan setup atau deploy ulang hanya untuk menghubungkan website.
-- File Code.gs disertakan sebagai salinan referensi proyek. Jangan tempel ulang Code.gs dari paket ini ke Apps Script yang sudah berjalan, karena script aktif pengguna sudah berhasil dideploy dan terhubung ke spreadsheet.
+FITUR FRONTEND
+- Dashboard dengan KPI harian/bulanan, ringkasan departemen/lokasi, pengunjung aktif, aktivitas terbaru.
+- Registrasi tamu dan checkout dengan alur postMessage melalui iframe.
+- Monitoring, riwayat dengan filter, export CSV, master departemen.
+- Responsif desktop dan HP, desain pink-lilac glassmorphism.
+- Logo DSP resmi.
+- Dropdown departemen mengikuti form DSP Request Konsumsi V18:
+  GA, HR, SHE, LOGISTIK, OPERATIONAL, MOBILE PLANT, FIXED PLANT, POWER PLANT,
+  INFRA PROJECT.
 
-ISI PAKET WEBSITE:
-- index.html
-- style.css
-- app.js
-- config.js (URL dan token sudah diisi)
-- manifest.webmanifest
-- sw.js
-- dsp-icon.svg
+PENTING — BACKEND
+Frontend menggunakan config.js dan URL/token yang sudah ada. Namun dashboard enterprise memerlukan action `dashboard` baru di Code.gs.
+1. Backup Code.gs aktif terlebih dahulu.
+2. Tempel Code.gs dari paket ini ke Apps Script project DSP Receptionist yang sama.
+3. Pastikan Script Properties DSP_SPREADSHEET_ID dan DSP_ACCESS_TOKEN tetap sama dengan deployment sebelumnya.
+4. Jangan jalankan setup() jika spreadsheet yang sekarang sudah berisi data. Fungsi setup() hanya untuk database baru; jika ingin sinkron master departemen, daftar dropdown sudah disediakan pada frontend dan validasi backend.
+5. Deploy > Manage deployments > Edit deployment > pilih New version > Deploy.
+6. Setelah deployment selesai, gunakan URL /exec yang sama pada config.js. Jika URL berubah, perbarui config.js.
+7. Upload isi folder paket ini ke root repository GitHub yang sama, lalu deploy Vercel.
 
-LANGKAH BERIKUTNYA:
-1. Ekstrak ZIP.
-2. Unggah seluruh isi folder dsp-receptionist-v1 ke satu hosting website statis (misalnya GitHub Pages atau Vercel). Pastikan semua file berada di folder/root publik yang sama, bukan hanya file ZIP.
-3. Buka URL website hasil hosting untuk pengujian.
-4. Uji dengan data pengunjung contoh terlebih dahulu dan pastikan baris baru masuk ke tab DATABASE TAMU di Google Spreadsheet.
+DATA DAN PRIVASI
+- Dashboard mengambil data nyata dari DATABASE TAMU.
+- Tidak ada data contoh hardcoded pada KPI.
+- Export CSV hanya mengunduh data yang diterima dari backend.
+- Foto tamu belum termasuk pada versi ini.
+- Token browser masih terlihat pada source frontend; batasi akses situs dan jangan gunakan untuk data sensitif tanpa autentikasi server-side.
 
-CATATAN KEAMANAN:
-Token yang disimpan di JavaScript sisi browser dapat dilihat oleh pengunjung teknis. Paket ini cocok untuk uji coba terbatas. Sebelum penggunaan operasional, batasi akses website dan pertimbangkan autentikasi server-side serta kebijakan penyimpanan data pengunjung.
-
-
-PEMBARUAN DESAIN V2 — FULL PINK GLASSMORPHISM:
-- Seluruh header, hero, statistik, tab, panel, input, dropdown, notice, tombol, dan toast menggunakan efek frosted glass pink.
-- Logika app.js, URL Apps Script, access token, form, dan struktur pengiriman data tidak diubah.
-- Service worker cache diperbarui agar browser mengambil CSS desain terbaru.
-
-
-V4 — SOFT PINK GLASS + LOGO RESMI DSP
-- Background pink dusty rose/mauve dibuat lebih lembut.
-- Panel, statistik, tombol, dan input memakai kaca transparan dengan blur dan border tipis.
-- Logo header dan hero memakai file logo-dsp.png dari paket DSP Request Konsumsi V18.
-- Form, app.js, config.js, dan koneksi Apps Script tidak diubah.
-- Cache service worker dinaikkan ke V4.
-
-
-V5 — VISUAL REBUILD:
-- Background soft pink dusty rose/mauve dengan glow berlapis, tidak putih menyilaukan.
-- Panel, statistik, header, tombol, dan field memakai lapisan frosted glass transparan, blur, highlight, dan shadow yang lebih terasa.
-- Layout desktop diperlebar hingga 1280px; mobile tetap responsif.
-- Tipografi, statistik, dan input diperbesar agar terbaca di monitor.
-- Logo simbol DSP dipotong dari file logo resmi untuk tampil bersih dan proporsional pada header dan hero.
-- Integrasi Apps Script, konfigurasi, dan alur form tidak diubah.
+CATATAN DEPARTEMEN
+Nilai departemen yang dikirim ke database menggunakan ID form yang sama seperti master Request Konsumsi, tanpa sub-departemen RIWANG, TABRU, dan LORI.
