@@ -24,3 +24,9 @@ LANGKAH BERIKUTNYA:
 
 CATATAN KEAMANAN:
 Token yang disimpan di JavaScript sisi browser dapat dilihat oleh pengunjung teknis. Paket ini cocok untuk uji coba terbatas. Sebelum penggunaan operasional, batasi akses website dan pertimbangkan autentikasi server-side serta kebijakan penyimpanan data pengunjung.
+
+
+PEMBARUAN DESAIN V2 — FULL PINK GLASSMORPHISM:
+- Seluruh header, hero, statistik, tab, panel, input, dropdown, notice, tombol, dan toast menggunakan efek frosted glass pink.
+- Logika app.js, URL Apps Script, access token, form, dan struktur pengiriman data tidak diubah.
+- Service worker cache diperbarui agar browser mengambil CSS desain terbaru.
