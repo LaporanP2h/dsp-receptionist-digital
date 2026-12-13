@@ -38,3 +38,12 @@ V4 — SOFT PINK GLASS + LOGO RESMI DSP
 - Logo header dan hero memakai file logo-dsp.png dari paket DSP Request Konsumsi V18.
 - Form, app.js, config.js, dan koneksi Apps Script tidak diubah.
 - Cache service worker dinaikkan ke V4.
+
+
+V5 — VISUAL REBUILD:
+- Background soft pink dusty rose/mauve dengan glow berlapis, tidak putih menyilaukan.
+- Panel, statistik, header, tombol, dan field memakai lapisan frosted glass transparan, blur, highlight, dan shadow yang lebih terasa.
+- Layout desktop diperlebar hingga 1280px; mobile tetap responsif.
+- Tipografi, statistik, dan input diperbesar agar terbaca di monitor.
+- Logo simbol DSP dipotong dari file logo resmi untuk tampil bersih dan proporsional pada header dan hero.
+- Integrasi Apps Script, konfigurasi, dan alur form tidak diubah.
