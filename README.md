@@ -1,41 +1,34 @@
-# DSP Receptionist V9 Connected — Hybrid Online/Offline
+# DSP Receptionist V10 — Online Confirmation Fix
 
-Paket ini menghubungkan frontend DSP Receptionist ke Web App Apps Script yang telah diuji.
+Paket ini mempertahankan UI dan database V9, tetapi menyamakan endpoint frontend dengan Web App URL yang dikirim pengguna.
 
-## Isi paket
-- `index.html` — antarmuka aplikasi.
-- `style.css` — desain Pink Lilac glassmorphism, responsif PC/HP, dan tema.
-- `app.js` — dashboard, registrasi, checkout, monitoring, riwayat tanggal, laporan, antrean offline.
-- `config.js` — URL Web App yang diberikan pengguna.
-- `Code.gs` — backend Apps Script yang cocok dengan frontend ini.
-- `sw.js` dan `manifest.webmanifest` — PWA shell/offline.
-- Logo DSP dan ikon aplikasi.
+## Endpoint yang digunakan
+`https://script.google.com/macros/s/AKfycbxFyhOMaHla8i8zC8SfbBRJP69Jf5mEDM0Y2ZcB7eQlwlayMdptXV85bQaTZG2PAJJ19Q/exec`
 
-## PENTING: update Apps Script terlebih dahulu
-Frontend menggunakan API `dashboard` dan `history` untuk membaca data. Registrasi/checkout dikirim melalui POST form ke iframe tersembunyi. Karena itu, `Code.gs` perlu versi yang ada di paket ini agar respons POST mengirim konfirmasi `postMessage`.
+Endpoint tersebut sudah diuji oleh pengguna dan merespons `DSP Receptionist API aktif` untuk `?action=ping`.
 
-1. Buka Google Sheets `DSP RECEPTIONIST DIGITAL`.
-2. Ekstensi → Apps Script.
-3. Backup kode lama jika diperlukan, lalu ganti isi `Code.gs` dengan `Code.gs` dari paket ini.
-4. Simpan.
-5. Deploy → Manage deployments.
-6. Edit deployment Web App yang URL-nya sudah diuji, pilih **New version**, Execute as **Me**, Who has access **Anyone**.
-7. Deploy. Gunakan URL `/exec` yang sama dari deployment yang diedit. Jangan membuat deployment baru kecuali memang ingin URL baru.
-8. Tes `.../exec?action=ping`, `.../exec?action=dashboard`, dan `.../exec?action=history`.
+## Perubahan penting
+- `config.js` menggunakan endpoint di atas.
+- `Code.gs` mengirim konfirmasi POST melalui `window.top.postMessage` agar pesan dapat mencapai halaman aplikasi walaupun respons Apps Script berada di iframe bertingkat.
+- ID registrasi tetap idempotent: jika ID yang sama sudah masuk, backend mengembalikan status duplicate sebagai sukses, bukan membuat baris ganda.
+- Checkout yang sudah selesai juga dikenali, sehingga sinkronisasi ulang antrean tidak menggandakan proses.
+- Nama database IndexedDB `DSPReceptionistV9` dan store `queue` tetap dipertahankan. Antrean lokal lama tidak dihapus.
+- Cache service worker dinaikkan agar file baru dimuat.
 
-Backend mencari tab berdasarkan header A1, B1, dan Q1 pada struktur A:Q. Backend tidak membuat spreadsheet, tidak menghapus data, dan tidak mengubah header.
+## Cara pasang
+1. Backup repository GitHub saat ini.
+2. Ekstrak ZIP ini.
+3. Upload seluruh isi folder ke root repository GitHub, timpa file lama.
+4. Buka Apps Script yang terhubung ke deployment URL di atas. Ganti isi `Code.gs` dengan `Code.gs` dari paket ini, lalu Save.
+5. Deploy > Manage deployments > Edit deployment Web App yang URL-nya sama > New version > Execute as Me > Who has access: Anyone > Deploy.
+6. Pastikan URL `/exec` tidak berubah. Tes `?action=ping`, `?action=dashboard`, dan `?action=history`.
+7. Buka ulang Vercel. Setelah frontend dan backend sama-sama diperbarui, aplikasi akan mencoba sinkronisasi antrean yang tertahan.
 
-## Upload frontend ke GitHub / Vercel
-1. Upload semua file frontend dalam paket ini ke root repository: `index.html`, `style.css`, `app.js`, `config.js`, `sw.js`, `manifest.webmanifest`, `dsp-icon.svg`, `logo-dsp.png`, `dsp-symbol.png`.
-2. `Code.gs` hanya untuk Apps Script; tidak perlu di-host sebagai file web.
-3. Deploy repository ke Vercel sebagai static site.
-4. Buka URL Vercel dan tes dashboard, registrasi, checkout, monitoring, dan riwayat.
+## PENTING — antrean lama
+Jangan hapus data situs, IndexedDB, atau antrean. Backend memeriksa ID unik sebelum menambahkan registrasi. Bila transaksi lama ternyata sudah tersimpan tetapi konfirmasi sebelumnya gagal, pengiriman ulang ID yang sama akan dikenali sebagai duplicate dan tidak menambah baris kedua.
 
-## Mode offline
-PWA meng-cache shell aplikasi. Registrasi/checkout saat offline disimpan dalam IndexedDB pada perangkat yang digunakan, lalu dicoba sinkronisasi saat koneksi kembali. Data offline tidak terlihat pada perangkat lain sampai berhasil dikirim. Untuk menghindari transaksi ganda, backend memakai ID kunjungan unik dan menganggap checkout berulang sebagai sudah selesai.
+## Struktur spreadsheet
+Backend ini mengharapkan tab database yang memiliki header A:Q dengan A1 `ID KUNJUNGAN`, B1 `TANGGAL`, dan Q1 `STATUS`. Script tidak membuat atau menghapus tab dan tidak mengubah header.
 
-## Catatan operasional
-- Tes koneksi baca database sudah berhasil pada deployment sebelumnya (11 baris saat tes).
-- Setelah mengganti `Code.gs`, deploy versi baru diperlukan agar perubahan POST berlaku.
-- Uji satu registrasi percobaan dan satu checkout percobaan terlebih dahulu sebelum digunakan operasional.
-- Jangan menjalankan fungsi setup atau menghapus tab/database lama.
+## Pengujian
+Sintaks frontend dan Apps Script diperiksa secara statis. Uji akhir tetap dilakukan di deployment aktif: kirim satu registrasi uji, pastikan baris muncul di spreadsheet, kemudian cek dashboard/riwayat. Jangan menguji dengan data tamu nyata sampai konfirmasi ini lolos.

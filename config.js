@@ -1,4 +1,4 @@
-// Endpoint Web App DSP Receptionist V9 yang telah diuji.
+// Endpoint Web App DSP Receptionist — deployment yang dikirim pengguna dan sudah merespons ping.
 window.DSP_RECEPTIONIST_CONFIG = {
-  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyIvhHOzBs0EW49RpHXOMTuHFy11fTKTK9EcUfRASUpOHX4rwNODqdQq9WvaUAw_Fs5xg/exec'
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbxFyhOMaHla8i8zC8SfbBRJP69Jf5mEDM0Y2ZcB7eQlwlayMdptXV85bQaTZG2PAJJ19Q/exec'
 };

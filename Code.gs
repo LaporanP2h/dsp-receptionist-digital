@@ -204,7 +204,7 @@ function jsonOutput_(obj,callback) {
 }
 function postMessageOutput_(obj) {
   const json=JSON.stringify(obj).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
-  const html='<!doctype html><html><body><script>window.parent.postMessage(Object.assign({source:"DSP_RECEPTIONIST"},'+json+'),"*");</script></body></html>';
+  const html='<!doctype html><html><body><script>window.top.postMessage(Object.assign({source:"DSP_RECEPTIONIST"},'+json+'),"*");</script></body></html>';
   return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
