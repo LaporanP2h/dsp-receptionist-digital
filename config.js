@@ -1,5 +1,4 @@
-// Konfigurasi koneksi DSP Receptionist Digital
+// Endpoint Web App DSP Receptionist V9 yang telah diuji.
 window.DSP_RECEPTIONIST_CONFIG = {
-  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzBi4Ixj_mc9_rEN2jmsi-p5rr-i6LrtXUpBvMsSWOFjjIUGO-kNEzGDJ9D1vKWZ1yv/exec',
-  accessToken: 'DSP-RCP-2026-PINKBLUE-7f4c9a2e'
+  appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyIvhHOzBs0EW49RpHXOMTuHFy11fTKTK9EcUfRASUpOHX4rwNODqdQq9WvaUAw_Fs5xg/exec'
 };

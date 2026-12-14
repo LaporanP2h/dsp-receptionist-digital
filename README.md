@@ -1,43 +1,41 @@
-# DSP Receptionist V9 — Hybrid Online & Offline
+# DSP Receptionist V9 Connected — Hybrid Online/Offline
 
-PWA receptionist untuk PT Dua Samudera Perkasa. Paket ini dibangun dari DSP Receptionist Enterprise V8 dan mempertahankan koneksi konfigurasi Apps Script yang sudah ada.
+Paket ini menghubungkan frontend DSP Receptionist ke Web App Apps Script yang telah diuji.
 
-## Fitur V9
-- Dashboard statistik kunjungan, grafik harian, grafik bulanan, sebaran lokasi, tamu aktif, dan aktivitas terbaru.
-- Monitoring menampilkan seluruh tamu dengan status `MASIH DI LOKASI`.
-- Riwayat kunjungan dengan pemilih tanggal, pencarian, filter departemen/status, dan ekspor CSV.
-- Laporan ringkas untuk Supervisor GA.
-- Pengaturan tema Pink Lilac, Ocean Blue, Sage Green, Soft Cream, Midnight; ukuran font; warna tulisan.
-- PWA shell cache dan antrean transaksi offline berbasis IndexedDB.
-- Sinkronisasi antrean saat koneksi internet kembali.
-- Pencegahan check-in ganda berdasarkan ID kunjungan pada backend.
+## Isi paket
+- `index.html` — antarmuka aplikasi.
+- `style.css` — desain Pink Lilac glassmorphism, responsif PC/HP, dan tema.
+- `app.js` — dashboard, registrasi, checkout, monitoring, riwayat tanggal, laporan, antrean offline.
+- `config.js` — URL Web App yang diberikan pengguna.
+- `Code.gs` — backend Apps Script yang cocok dengan frontend ini.
+- `sw.js` dan `manifest.webmanifest` — PWA shell/offline.
+- Logo DSP dan ikon aplikasi.
 
-## Struktur spreadsheet yang digunakan
-Tab `DATABASE TAMU`, kolom A:Q sesuai struktur database yang sudah ada. Kode V9 memakai `getDisplayValues()` agar tanggal dan jam yang diformat di Google Sheets dibaca konsisten.
+## PENTING: update Apps Script terlebih dahulu
+Frontend menggunakan API `dashboard` dan `history` untuk membaca data. Registrasi/checkout dikirim melalui POST form ke iframe tersembunyi. Karena itu, `Code.gs` perlu versi yang ada di paket ini agar respons POST mengirim konfirmasi `postMessage`.
 
-Kolom yang digunakan:
-A ID KUNJUNGAN, B TANGGAL, C JAM MASUK, D NAMA PENGUNJUNG, E INSTANSI / PERUSAHAAN, F NOMOR HP, G NOMOR IDENTITAS, H LOKASI KUNJUNGAN, I DEPARTEMEN TUJUAN, J KARYAWAN YANG DIKUNJUNGI, K NOMOR KENDARAAN, L KEPERLUAN KUNJUNGAN, M JUMLAH PENGUNJUNG, N RECEPTIONIST MASUK, O JAM KELUAR, P RECEPTIONIST KELUAR, Q STATUS.
+1. Buka Google Sheets `DSP RECEPTIONIST DIGITAL`.
+2. Ekstensi → Apps Script.
+3. Backup kode lama jika diperlukan, lalu ganti isi `Code.gs` dengan `Code.gs` dari paket ini.
+4. Simpan.
+5. Deploy → Manage deployments.
+6. Edit deployment Web App yang URL-nya sudah diuji, pilih **New version**, Execute as **Me**, Who has access **Anyone**.
+7. Deploy. Gunakan URL `/exec` yang sama dari deployment yang diedit. Jangan membuat deployment baru kecuali memang ingin URL baru.
+8. Tes `.../exec?action=ping`, `.../exec?action=dashboard`, dan `.../exec?action=history`.
 
-## Deployment aman
-1. Buat salinan cadangan Apps Script dan spreadsheet sebelum perubahan.
-2. Buka project Apps Script yang saat ini dipakai oleh aplikasi.
-3. Ganti isi file server `Code.gs` dengan file `Code.gs` dari paket ini.
-4. Jangan jalankan fungsi `setup()` dan jangan menghapus/mengganti tab spreadsheet.
-5. Pastikan Script Properties lama `DSP_SPREADSHEET_ID` dan `DSP_ACCESS_TOKEN` tetap ada.
-6. Deploy > Manage deployments > Edit deployment Web App > pilih New version > Deploy.
-7. Upload isi ZIP V9 ke project GitHub/Vercel yang sama. Jangan mengubah `config.js` jika endpoint lama masih digunakan.
-8. Buka aplikasi dan uji online: registrasi, cek baris baru di sheet, checkout, monitoring, riwayat tanggal, dan grafik.
-9. Uji offline setelah aplikasi berhasil dibuka online: matikan internet, buat satu transaksi uji, nyalakan internet, tunggu antrean tersinkronisasi dan periksa spreadsheet.
+Backend mencari tab berdasarkan header A1, B1, dan Q1 pada struktur A:Q. Backend tidak membuat spreadsheet, tidak menghapus data, dan tidak mengubah header.
 
-## Catatan penting mode offline
-- Antrean offline disimpan pada IndexedDB browser/perangkat yang melakukan transaksi.
-- Transaksi offline belum terlihat oleh perangkat Supervisor lain sampai berhasil tersinkronisasi.
-- Tutup browser tidak menghapus antrean IndexedDB, tetapi menghapus data situs/browser dapat menghapus antrean yang belum tersinkronisasi.
-- Uji offline sungguhan tetap wajib dilakukan setelah deployment; mode offline bukan pengganti server.
-- Untuk checkout offline, pastikan urutan transaksi check-in dan checkout dikirim kembali sesuai antrean.
+## Upload frontend ke GitHub / Vercel
+1. Upload semua file frontend dalam paket ini ke root repository: `index.html`, `style.css`, `app.js`, `config.js`, `sw.js`, `manifest.webmanifest`, `dsp-icon.svg`, `logo-dsp.png`, `dsp-symbol.png`.
+2. `Code.gs` hanya untuk Apps Script; tidak perlu di-host sebagai file web.
+3. Deploy repository ke Vercel sebagai static site.
+4. Buka URL Vercel dan tes dashboard, registrasi, checkout, monitoring, dan riwayat.
 
-## Catatan keamanan
-Konfigurasi V8 menggunakan access token di sisi browser. Token yang dikirim ke browser dapat dilihat pengguna teknis. Untuk produksi dengan akses luas, pindahkan autentikasi ke mekanisme server-side yang tidak mengekspos token, lalu rotasi token lama. Paket ini mempertahankan konfigurasi lama agar integrasi yang sudah berjalan tidak terputus saat pengujian.
+## Mode offline
+PWA meng-cache shell aplikasi. Registrasi/checkout saat offline disimpan dalam IndexedDB pada perangkat yang digunakan, lalu dicoba sinkronisasi saat koneksi kembali. Data offline tidak terlihat pada perangkat lain sampai berhasil dikirim. Untuk menghindari transaksi ganda, backend memakai ID kunjungan unik dan menganggap checkout berulang sebagai sudah selesai.
 
-## Batasan data analitik
-Database saat ini tidak memiliki kolom kategori tamu tersendiri. Karena itu V9 tidak membuat kategori tamu Vendor/Internal/Pemerintah secara spekulatif. Grafik menggunakan kolom tanggal, lokasi, departemen, dan status yang benar-benar tersedia.
+## Catatan operasional
+- Tes koneksi baca database sudah berhasil pada deployment sebelumnya (11 baris saat tes).
+- Setelah mengganti `Code.gs`, deploy versi baru diperlukan agar perubahan POST berlaku.
+- Uji satu registrasi percobaan dan satu checkout percobaan terlebih dahulu sebelum digunakan operasional.
+- Jangan menjalankan fungsi setup atau menghapus tab/database lama.
