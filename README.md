@@ -20,3 +20,9 @@ Frontend menunjuk ke URL Web App Apps Script yang sudah ditentukan di `config.js
 
 ## Data antrean
 Jangan hapus data browser/IndexedDB pada perangkat Receptionist. Antrean lokal akan tetap tersimpan di perangkat dan dapat disinkronkan setelah backend memberi konfirmasi. Jangan mengirim ulang transaksi secara manual sebelum memeriksa apakah transaksi tersebut sudah ada di Spreadsheet.
+
+
+## Perubahan terbatas
+- Nama receptionist pada form check-in dan check-out menjadi dropdown: Suci Setyowati dan Noor Annisa.
+- Field nomor kendaraan dihapus dari form check-in; payload baru tidak lagi mengirim field kendaraan.
+- Bagian lain, konfigurasi backend, database, dan alur aplikasi dipertahankan.

@@ -59,12 +59,12 @@
    <label>Nomor kendaraan <small>(opsional)</small><input name="vehicleNo" placeholder="Contoh: DA 1234 XX"></label>
    <label class="wide">Keperluan kunjungan *<textarea name="purpose" required rows="3" placeholder="Jelaskan tujuan kedatangan..."></textarea></label>
    <label>Jumlah pengunjung<input name="visitorCount" type="number" min="1" max="50" value="1" inputmode="numeric"></label>
-   <label>Nama receptionist *<input name="receptionist" required placeholder="Nama petugas penerima tamu"></label>
+   <label>Nama receptionist *<select name="receptionist" required><option value="">Pilih receptionist</option><option value="Suci Setyowati">Suci Setyowati</option><option value="Noor Annisa">Noor Annisa</option></select></label>
    <div class="wide"><div class="notice">Jam masuk dicatat otomatis saat data disimpan. Pastikan nama dan tujuan kunjungan sudah benar.</div><button class="primary" type="submit" id="saveCheckin">＋ Simpan Tamu Masuk</button></div>
   </form></div></section>
 
  <section id="checkout" class="page"><div class="glass form-panel"><div class="section-tag">PROSES CHECKOUT</div><h2>Tamu Keluar</h2><p class="muted">Masukkan ID kunjungan dari bukti registrasi.</p>
-  <form id="checkoutForm"><label>ID kunjungan *<input name="visitId" required placeholder="DSP-YYYYMMDDHHMMSS-XXXX"></label><label>Nama receptionist *<input name="receptionist" required placeholder="Nama petugas"></label><p class="hint">ID kunjungan diberikan setelah registrasi berhasil.</p><button class="primary" type="submit" id="saveCheckout">↗ Catat Tamu Keluar</button></form></div></section>
+  <form id="checkoutForm"><label>ID kunjungan *<input name="visitId" required placeholder="DSP-YYYYMMDDHHMMSS-XXXX"></label><label>Nama receptionist *<select name="receptionist" required><option value="">Pilih receptionist</option><option value="Suci Setyowati">Suci Setyowati</option><option value="Noor Annisa">Noor Annisa</option></select></label><p class="hint">ID kunjungan diberikan setelah registrasi berhasil.</p><button class="primary" type="submit" id="saveCheckout">↗ Catat Tamu Keluar</button></form></div></section>
 
  <section id="monitoring" class="page"><div class="glass form-panel"><div class="section-tag">LIVE MONITORING</div><h2>Monitoring Pengunjung</h2><p class="muted">Pantau tamu yang masih berada di area kantor dan site.</p><div class="table-scroll"><table><thead><tr><th>ID</th><th>Nama / Perusahaan</th><th>Lokasi</th><th>Departemen</th><th>Waktu Masuk</th><th>Status</th></tr></thead><tbody id="monitorRows"><tr><td colspan="6">Memuat data…</td></tr></tbody></table></div></div></section>
 
